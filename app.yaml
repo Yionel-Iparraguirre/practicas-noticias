@@ -1,12 +1,13 @@
-entrypoint: serve $DOCUMENT_ROOT
-runtime: php83
+runtime: python312
 
 handlers:
-  # Sirve imágenes y archivos estáticos (agregué css, js, svg y webp por si los usas)
-  - url: /(.+\.(gif|png|jpg|jpeg|webp|svg|css|js))$
-    static_files: \1
-    upload: .+\.(gif|png|jpg|jpeg|webp|svg|css|js)$
+  - url: /
+    static_files: index.html
+    upload: 'index\.html'
 
-  # Enruta la raíz y cualquier archivo .php automáticamente
-  - url: /.*
-    script: auto
+  - url: /assets
+    static_dir: assets
+
+  - url: '/(index\.html|styles\.css|script\.js)$'
+    static_files: '\1'
+    upload: '(index\.html|styles\.css|script\.js)$'
